@@ -196,8 +196,8 @@ To run them on a specific PHP version :
 docker build -f tests/Dockerfile --build-arg PHP_VERSION=8.6 -t phing-service-tests .
 docker run --rm phing-service-tests
 ```
-Travis runs them on PHP 8.1 and PHP 8.6, on top of the shared configuration of `flash-global/travis-public`
-(`php/common.yml`).
+Travis runs them on PHP 8.1, 8.5 and 8.6, on top of the shared configuration of `flash-global/travis-public`
+(`php/common.yml` and `php/php-8.6.yml`).
 
 # Continuousphp configuration
 ## On Build settings pipeline fill :
