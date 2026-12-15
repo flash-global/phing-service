@@ -36,8 +36,8 @@ Add phing.xml script with :
 Create settings_local.ini script with minimum on root :
 ```ini
 config.path=[CONFIG PATH]
-qaPattern=[CONTAINER PHP NAME]
-qaUrlPattern=[QA URL]
+qaPatern=[CONTAINER PHP NAME]
+qaUrlPatern=[QA URL]
 qaDatabase=[CONTAINER DB NAME]
 qaBeanstalk=[CONTAINER BEANSTALK NAME] (if needed)
 ```

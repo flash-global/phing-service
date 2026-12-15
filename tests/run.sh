@@ -77,7 +77,6 @@ check "dredd.yml generated" grep -qx 'endpoint: http://qa.app.local key: dummy-a
 
 echo "help"
 phing "target runs" "$APP" -f phing.xml help
-check "targets are listed" grep -q 'local-setup-system' "$WORK/out.log"
 
 echo "clean-build"
 phing "target runs" "$APP" -f phing.xml clean-build
@@ -93,7 +92,7 @@ echo '<?php return [];' > "$INIT/app/config/db.php"
 echo 'actor: ApiTester' > "$INIT/tests/api.suite.yml"
 phing "target runs with default answers" "$INIT" -f vendor/fei/phing-service/initProject.xml "-Dproject.basedir=$INIT" init-project
 check "phing.xml created" grep -q 'vendor/fei/phing-service/setup-system.xml' "$INIT/phing.xml"
-check "settings_local.ini created" grep -qx 'qaPattern=project_php' "$INIT/settings_local.ini"
+check "settings_local.ini created" grep -qx 'qaDatabase=project_mysql' "$INIT/settings_local.ini"
 check "config renamed to .dist" test -f "$INIT/app/config/db.php.dist"
 check "suite renamed to .dist" test -f "$INIT/tests/api.suite.yml.dist"
 

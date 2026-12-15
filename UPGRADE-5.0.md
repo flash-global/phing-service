@@ -30,10 +30,8 @@ ones most likely to be found in a project too :
 The complete list is in the [Phing upgrade guide](https://github.com/phingofficial/phing/blob/main/UPGRADING.md).
 
 ## Other changes
-- `connect-key-generate` always creates the directory of the key file before writing it.
-- `help` lists the targets of the current build file instead of looking for a `build.xml`.
-- `init-project` : the generated `phing.xml` no longer depends on a `setup-node-config` target which does not
-  exist, and the generated `settings_local.ini` uses the `qaPattern` / `qaUrlPattern` keys read by
-  `setup-acceptance` (they were written `qaPatern` / `qaUrlPatern`).
+- `connect-key-generate` : the conditions used to create the directory of the key file are no longer evaluated
+  the same way by Phing 3, so the directory is now always created before the key is written (same result as
+  with version 4).
 - `git-clone` no longer runs `pear install VersionControl_Git-alpha`.
 - `composer.lock` is no longer versioned, so that the tests resolve the dependencies of each PHP version.
