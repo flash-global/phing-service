@@ -2,19 +2,25 @@ language: php
 os: linux
 
 # Lowest supported PHP version and latest version built by Travis.
-# The PHP 8.6 job (migration target) is added by php/php-8.6.yml.
 php:
   - 8.1
   - 8.5
 
-# Shared configuration: Composer install, default PHP checks and PHP 8.6 job.
+# Migration target. Travis has no PHP 8.6 build yet: the job starts on PHP 8.5
+# and the shared configuration installs the version given in php_install_version.
+jobs:
+  include:
+    - name: PHP 8.6
+      php: 8.5
+      dist: noble
+      env: php_install_version=8.6
+
+# Shared configuration: Composer install and default PHP checks.
 # TODO: back to @master once flash-global/travis-public#1 is merged.
 import:
   - source: flash-global/travis-public:common.yml@feat/php-8.6
     mode: deep_merge_append
   - source: flash-global/travis-public:php/common.yml@feat/php-8.6
-    mode: deep_merge_append
-  - source: flash-global/travis-public:php/php-8.6.yml@feat/php-8.6
     mode: deep_merge_append
 
 # Project specific: smoke tests of the shared Phing targets.
