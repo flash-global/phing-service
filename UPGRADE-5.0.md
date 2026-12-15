@@ -1,6 +1,6 @@
 # Upgrading from 4.* to 5.0
 
-Version 5 runs on PHP 8.1 to 8.6 with Phing 3. Version 4 stays available for projects still on PHP 7.
+Version 5 runs on PHP 8.1 to 8.5 with Phing 3. Version 4 stays available for projects still on PHP 7.
 
 ## Requirements
 - PHP >= 8.1 (lowest version supported by Phing 3.1)

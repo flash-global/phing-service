@@ -15,7 +15,7 @@ composer require fei/phing-service
 ### Versions
 | fei/phing-service | PHP | Phing |
 |---|---|---|
-| 5.* | 8.1 to 8.6 | 3.* |
+| 5.* | 8.1 to 8.5 | 3.* |
 | 4.* | 7.* | 2.* |
 
 See [UPGRADE-5.0.md](UPGRADE-5.0.md) before moving a project from 4.* to 5.*.
@@ -193,10 +193,10 @@ composer test
 ```
 To run them on a specific PHP version :
 ```
-docker build -f tests/Dockerfile --build-arg PHP_VERSION=8.6 -t phing-service-tests .
+docker build -f tests/Dockerfile --build-arg PHP_VERSION=8.5 -t phing-service-tests .
 docker run --rm phing-service-tests
 ```
-Travis runs them on PHP 8.1, 8.5 and 8.6, on top of the shared configuration of `flash-global/travis-public`
+Travis runs them on PHP 8.1 and 8.5, on top of the shared configuration of `flash-global/travis-public`
 (`php/common.yml`).
 
 # Continuousphp configuration

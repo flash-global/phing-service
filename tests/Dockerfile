@@ -1,7 +1,7 @@
 # Runs the smoke tests on a given PHP version:
-#   docker build -f tests/Dockerfile --build-arg PHP_VERSION=8.6 -t phing-service-tests .
+#   docker build -f tests/Dockerfile --build-arg PHP_VERSION=8.5 -t phing-service-tests .
 #   docker run --rm phing-service-tests
-ARG PHP_VERSION=8.6
+ARG PHP_VERSION=8.5
 
 FROM composer:2 AS composer
 
