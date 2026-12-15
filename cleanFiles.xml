@@ -1,13 +1,18 @@
 <project name="project" default="help" basedir=".">
     <target name="clean-build" description="Browse files from ini file list for build clean">
         <loadfile property="files.list" srcFile="${project.basedir}/vendor/fei/phing-service/cleanFilesList.ini" />
-        <foreach list="${files.list}" param="fileClean" delimiter="${line.separator}" target="clean-files"/>
-        <exec command="find * -name *.suite.yml.dist -exec rm -f {} \;" passthru="true" />
+        <foreach inheritall="true" list="${files.list}" param="fileClean" delimiter="${line.separator}" target="clean-files"/>
+        <exec executable="find" passthru="true">
+            <arg line="* -name *.suite.yml.dist -exec rm -f {} \;" />
+        </exec>
     </target>
 
     <target name="clean-files" description="Clean file/directory from parameter">
         <echo message="Delete file ${project.basedir}/${fileClean}" />
-        <exec command="rm -Rf ${project.basedir}/${fileClean}"  />
+        <exec executable="rm">
+            <arg value="-Rf" />
+            <arg value="${project.basedir}/${fileClean}" />
+        </exec>
     </target>
 
     <target name="clean-name-dist" description="Rename files *.dist">

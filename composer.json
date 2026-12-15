@@ -6,8 +6,8 @@
     "phing"
   ],
   "require": {
-      "phing/phing": "2.*",
-      "pear/versioncontrol_git": "^0.5"
+    "php": ">=8.1",
+    "phing/phing": "^3.1"
   },
   "authors": [
     {
@@ -16,10 +16,7 @@
       "role": "lead"
     }
   ],
-  "repositories": [
-    {
-      "type": "composer",
-      "url": "https://composer.flash.global"
-    }
-  ]
+  "scripts": {
+    "test": "tests/run.sh"
+  }
 }

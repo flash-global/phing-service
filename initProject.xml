@@ -27,22 +27,22 @@
 
     <target name="init-project" description="Build your environment">
         <echo message="Create configuration" />
-        <propertyprompt propertyName="projectNameValue" defaultValue="project"
-                        promptText="Enter your project name" />
-        <propertyprompt propertyName="configPathValue" defaultValue="app/config"
-                        promptText="Enter your config path" />
-        <propertyprompt propertyName="qaPatternValue" defaultValue="${projectNameValue}_php"
-                        promptText="Enter your qa pattern (container php qa)" />
-        <propertyprompt propertyName="qaUrlPatternValue" defaultValue="qa.${projectNameValue}.local"
-                        promptText="Enter your qa url pattern (container url qa)" />
-        <propertyprompt propertyName="qaDatabaseValue" defaultValue="${projectNameValue}_mysql"
-                        promptText="Enter your qa mysql database (container mysql qa)" />
+        <input propertyName="projectNameValue" defaultValue="project"
+               message="Enter your project name" />
+        <input propertyName="configPathValue" defaultValue="app/config"
+               message="Enter your config path" />
+        <input propertyName="qaPatternValue" defaultValue="${projectNameValue}_php"
+               message="Enter your qa pattern (container php qa)" />
+        <input propertyName="qaUrlPatternValue" defaultValue="qa.${projectNameValue}.local"
+               message="Enter your qa url pattern (container url qa)" />
+        <input propertyName="qaDatabaseValue" defaultValue="${projectNameValue}_mysql"
+               message="Enter your qa mysql database (container mysql qa)" />
 
         <echo message="Create phing files for local env" />
         <phingcall target="create-files" inheritAll="true" />
 
         <echo message="Rename files config" />
-        <foreach param="filename" absparam="absfilename" target="rename-file">
+        <foreach inheritall="true" param="filename" absparam="absfilename" target="rename-file">
             <fileset dir="${configPathValue}" id="configPath">
                 <include name="*.php" />
             </fileset>

@@ -12,6 +12,14 @@ composer require fei/phing-service
 ```
 > NB : After tag 2.*
 
+### Versions
+| fei/phing-service | PHP | Phing |
+|---|---|---|
+| 5.* | 8.1 to 8.6 | 3.* |
+| 4.* | 7.* | 2.* |
+
+See [UPGRADE-5.0.md](UPGRADE-5.0.md) before moving a project from 4.* to 5.*.
+
 ### Phing configuration
 #### Build configuration
 Add phing.xml script with :
@@ -28,8 +36,8 @@ Add phing.xml script with :
 Create settings_local.ini script with minimum on root :
 ```ini
 config.path=[CONFIG PATH]
-qaPatern=[CONTAINER PHP NAME]
-qaUrlPatern=[QA URL]
+qaPattern=[CONTAINER PHP NAME]
+qaUrlPattern=[QA URL]
 qaDatabase=[CONTAINER DB NAME]
 qaBeanstalk=[CONTAINER BEANSTALK NAME] (if needed)
 ```
@@ -177,6 +185,19 @@ To prepare your environment for acceptance tests, you have to run following comm
 ```
 vendor/bin/phing -f phing.xml load-properties setup-acceptance
 ```
+# Tests
+The shared targets are checked by smoke tests which run them against a sample project (`tests/fixture/app`) :
+```
+composer update
+composer test
+```
+To run them on a specific PHP version :
+```
+docker build -f tests/Dockerfile --build-arg PHP_VERSION=8.6 -t phing-service-tests .
+docker run --rm phing-service-tests
+```
+Travis runs them on PHP 8.1 and PHP 8.6.
+
 # Continuousphp configuration
 ## On Build settings pipeline fill :
 >DocumentRoot => /public

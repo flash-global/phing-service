@@ -1,0 +1,17 @@
+language: minimal
+os: linux
+dist: jammy
+
+services:
+  - docker
+
+# Lowest supported PHP version and the migration target.
+env:
+  - PHP_VERSION=8.1
+  - PHP_VERSION=8.6
+
+install:
+  - docker build -f tests/Dockerfile --build-arg PHP_VERSION=$PHP_VERSION -t phing-service-tests .
+
+script:
+  - docker run --rm phing-service-tests

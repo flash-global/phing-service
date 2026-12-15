@@ -1,0 +1,1 @@
+endpoint: @qa.baseUrl@ key: @apiaryKey@

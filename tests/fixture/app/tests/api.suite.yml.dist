@@ -1,0 +1,4 @@
+url: http://qaPattern
+public: http://qaUrlPattern
+dsn: 'mysql:host=qaDatabase;dbname=app'
+queue: qaBeanstalk
