@@ -1,0 +1,4 @@
+# Smoke tests of the shared Phing targets, run against a copy of tests/_data/app.
+modules:
+    enabled:
+        - Asserts

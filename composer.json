@@ -9,6 +9,10 @@
     "php": ">=8.1",
     "phing/phing": "^3.1"
   },
+  "require-dev": {
+    "codeception/codeception": "^5.0",
+    "codeception/module-asserts": "^3.0"
+  },
   "authors": [
     {
       "name": "Mathieu Hecker",
@@ -17,6 +21,6 @@
     }
   ],
   "scripts": {
-    "test": "tests/run.sh"
+    "test": "codecept run unit"
   }
 }

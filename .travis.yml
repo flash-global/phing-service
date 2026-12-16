@@ -6,13 +6,9 @@ php:
   - 8.1
   - 8.5
 
-# Shared configuration: Composer install and default PHP checks.
+# Shared configuration: Composer install, Codeception unit suite and default PHP checks.
 import:
   - source: flash-global/travis-public:common.yml@master
     mode: deep_merge_append
   - source: flash-global/travis-public:php/common.yml@master
     mode: deep_merge_append
-
-# Project specific: smoke tests of the shared Phing targets.
-script:
-  - tests/run.sh
