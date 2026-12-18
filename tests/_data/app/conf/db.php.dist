@@ -1,0 +1,2 @@
+<?php
+return ['host' => '@doctrine.host@', 'user' => '@doctrine.user@', 'enabled' => @feature.enabled@, 'price' => '$10'];

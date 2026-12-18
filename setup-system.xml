@@ -20,7 +20,11 @@
     <target name="setup-coverage" description="Add coverage file">
         <echo message="Add coverage File"/>
         <echo message="Getting c3.php" />
-        <exec command="curl https://raw.githubusercontent.com/Codeception/c3/2.0/c3.php -o ${project.basedir}/c3.php" />
+        <exec executable="curl">
+            <arg value="https://raw.githubusercontent.com/Codeception/c3/2.0/c3.php" />
+            <arg value="-o" />
+            <arg value="${project.basedir}/c3.php" />
+        </exec>
     </target>
 
     <!-- SETUP PART -->

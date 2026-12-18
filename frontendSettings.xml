@@ -2,16 +2,20 @@
     <property environment="env" />
     <resolvepath propertyName="project.workingdir.resolved" file="./public" />
     <target name="git-clone" description="Clone repository from front-project">
-        <exec command="git config --get user.name" outputProperty="git.user.name" />
+        <exec executable="git" outputProperty="git.user.name">
+            <arg line="config --get user.name" />
+        </exec>
         <echo message="${git.user.name}" />
         <echo message="Delete previous frontend dir" />
         <delete dir="${project.workingdir.resolved}/tmp" includeemptydirs="true" />
-        <echo message="Install version control git" />
-        <exec command="pear install VersionControl_Git-alpha"  />
         <echo message="Makedir of frontend dir" />
         <mkdir dir="${project.workingdir.resolved}/tmp" />
         <echo message="Git clone of frontend project" />
-        <exec command="git clone https://${env.GITHUB_TOKEN}${front.git.url} ${project.workingdir.resolved}/tmp" outputProperty="log.error" />
+        <exec executable="git" outputProperty="log.error">
+            <arg value="clone" />
+            <arg value="https://${env.GITHUB_TOKEN}${front.git.url}" />
+            <arg value="${project.workingdir.resolved}/tmp" />
+        </exec>
         <echo message="Error = ${log.error}" />
     </target>
 
@@ -32,13 +36,13 @@
     </target>
 
     <target name="front-setup-config" depends="load-properties, git-clone" description="Browse all files with pattern *.js.dist into local path config">
-        <foreach param="filename" absparam="absfilename" target="front-clean-name-dist">
+        <foreach inheritall="true" param="filename" absparam="absfilename" target="front-clean-name-dist">
             <fileset dir="${project.workingdir.resolved}/tmp/${local.front.config.path}" id="localConfigPath">
                 <include name="*.dist" />
             </fileset>
         </foreach>
 
-        <foreach param="filename" absparam="absfilename" target="sub-front-setup-config">
+        <foreach inheritall="true" param="filename" absparam="absfilename" target="sub-front-setup-config">
             <fileset dir="${project.workingdir.resolved}/tmp/${local.front.config.path}">
                 <include name="*.js" />
             </fileset>
@@ -47,9 +51,13 @@
         <delete dir="${project.workingdir.resolved}/tmp/${local.front.config.path}"/>
 
         <echo message="Npm Install" />
-        <exec command="npm install" dir="${project.workingdir.resolved}/tmp" />
+        <exec executable="npm" dir="${project.workingdir.resolved}/tmp">
+            <arg value="install" />
+        </exec>
         <echo message="Npm run build" />
-        <exec command="npm run-script build" dir="${project.workingdir.resolved}/tmp" />
+        <exec executable="npm" dir="${project.workingdir.resolved}/tmp">
+            <arg line="run-script build" />
+        </exec>
         <echo message="Move build into public directory" />
         <move file="${project.workingdir.resolved}/tmp/build" todir="${project.workingdir.resolved}" />
         <echo message="Remove tmp directory" />

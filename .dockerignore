@@ -1,0 +1,5 @@
+.git
+vendor
+composer.lock
+.idea
+tests/_output

@@ -4,28 +4,8 @@
         <if>
             <isset property="connect.key.private" />
             <then>
-                <echo msg="Property exist ! Check if key file exists ..." />
-                <available file='${config.path}/local${connect.PrivateKeyFilePath}' type='file' property="connectKey.Exists"  value="Yes" />
-                <if>
-                    <not>
-                        <isfalse value="${connectKey.Exists}" />
-                    </not>
-                    <then>
-                        <echo msg="Key file is not set ! Check if key directory exist ..." />
-                        <available property="connectDir.Exists" file="${config.path}/local/keys/" type="dir" />
-                        <if>
-                            <not>
-                                <isset property="connectDir.Exists" />
-                            </not>
-                            <then>
-                                <echo msg="Key directory is not set ! Create directory ..." />
-                                <mkdir dir="${config.path}/local${configKeyPath}" />
-                            </then>
-                        </if>
-                        <echo msg="Create key file ..." />
-                        <exec dir="${config.path}/local/" command="touch .${connect.PrivateKeyFilePath}" />
-                    </then>
-                </if>
+                <echo msg="Property exist ! Make sure key directory exists ..." />
+                <mkdir dir="${config.path}/local${configKeyPath}" />
                 <echo msg="Copy key property in key file." />
                 <php expression="preg_replace('/(\-){5}([A-Z ]*) (KEY)(\-){5}/i', '', '${connect.key.private}')" returnProperty="connect.key.private" />
                 <php expression="str_replace(' ', '${line.separator}', trim('${connect.key.private}'))" returnProperty="connect.key.private" />

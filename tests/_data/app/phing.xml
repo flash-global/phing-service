@@ -1,0 +1,8 @@
+<project name="fixture" default="help" basedir=".">
+    <import file="${project.basedir}/vendor/fei/phing-service/setup-system.xml"/>
+    <import file="${project.basedir}/vendor/fei/phing-service/setupBehat.xml"/>
+    <import file="${project.basedir}/vendor/fei/phing-service/setupDredd.xml"/>
+
+    <target name="setup-system" description="Execute Deployment, Create DB" depends="setup-system-build"/>
+    <target name="local-setup-system" description="Execute Local Deployment" depends="local-setup-system-build"/>
+</project>

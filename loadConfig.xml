@@ -11,15 +11,18 @@
     </target>
 
     <target name="setup-config" description="Browse all files with pattern *.php.dist into path config">
-        <exec command="cp ${project.basedir}/${local.config.path}/*.dist ${config.path}/local/." />
-        <foreach param="filename" absparam="absfilename" target="sub-setup-config">
+        <exec executable="cp">
+            <arg value="${project.basedir}/${local.config.path}/*.dist" />
+            <arg value="${config.path}/local/." />
+        </exec>
+        <foreach inheritall="true" param="filename" absparam="absfilename" target="sub-setup-config">
             <fileset dir="${config.path}/local">
                 <include name="*.php.dist" />
                 <include name="*.json.dist" />
                 <include name="*.xml.dist" />
             </fileset>
         </foreach>
-        <foreach param="filename" absparam="absfilename" target="clean-name-dist">
+        <foreach inheritall="true" param="filename" absparam="absfilename" target="clean-name-dist">
             <fileset dir="${config.path}/local" id="localConfigPath">
                 <include name="*.dist" />
             </fileset>

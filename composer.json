@@ -6,8 +6,12 @@
     "phing"
   ],
   "require": {
-      "phing/phing": "2.*",
-      "pear/versioncontrol_git": "^0.5"
+    "php": ">=8.1",
+    "phing/phing": "^3.1"
+  },
+  "require-dev": {
+    "codeception/codeception": "^5.0",
+    "codeception/module-asserts": "^3.0"
   },
   "authors": [
     {
@@ -16,10 +20,7 @@
       "role": "lead"
     }
   ],
-  "repositories": [
-    {
-      "type": "composer",
-      "url": "https://composer.flash.global"
-    }
-  ]
+  "scripts": {
+    "test": "codecept run unit"
+  }
 }
