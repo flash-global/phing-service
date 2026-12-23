@@ -12,6 +12,14 @@ composer require fei/phing-service
 ```
 > NB : After tag 2.*
 
+### Versions
+| fei/phing-service | PHP | Phing |
+|---|---|---|
+| 5.* | 8.1 to 8.5 | 3.* |
+| 4.* | 7.* | 2.* |
+
+See [UPGRADE-5.0.md](UPGRADE-5.0.md) before moving a project from 4.* to 5.*.
+
 ### Phing configuration
 #### Build configuration
 Add phing.xml script with :
@@ -177,6 +185,20 @@ To prepare your environment for acceptance tests, you have to run following comm
 ```
 vendor/bin/phing -f phing.xml load-properties setup-acceptance
 ```
+# Tests
+The shared targets are checked by a Codeception unit suite (`tests/unit`) which runs them against a sample
+project (`tests/_data/app`) :
+```
+composer update
+vendor/bin/codecept run unit
+```
+To run it on a specific PHP version :
+```
+docker build -f tests/Dockerfile --build-arg PHP_VERSION=8.5 -t phing-service-tests .
+docker run --rm phing-service-tests
+```
+Travis runs it on PHP 8.1 and 8.5 with the shared configuration of `flash-global/travis-public` (`php/common.yml`).
+
 # Continuousphp configuration
 ## On Build settings pipeline fill :
 >DocumentRoot => /public

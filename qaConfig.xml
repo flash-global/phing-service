@@ -27,7 +27,7 @@
 
     <target name="setup-acceptance" description="Setup acceptance files for qa" depends="load-properties">
         <echo message="Updating acceptance test config file"/>
-        <foreach param="filename" absparam="absfilename" target="clean-name-dist">
+        <foreach inheritall="true" param="filename" absparam="absfilename" target="clean-name-dist">
             <fileset dir="${project.basedir}/tests">
                 <include name="*.dist" />
             </fileset>
